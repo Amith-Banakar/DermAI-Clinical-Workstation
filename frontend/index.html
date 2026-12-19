@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DermAI - Clinical Dermatology Decision Support &amp; Explainable AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css">
+    <link rel="stylesheet" href="style.css?v=5.0">
+</head>
+
+<body>
+    <!-- Clinical Application Header Bar -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand-section">
+                <div class="brand-icon" aria-hidden="true" title="DermAI Optical Diagnostics">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        <circle cx="11" cy="11" r="3"></circle>
+                        <line x1="11" y1="6" x2="11" y2="8"></line>
+                        <line x1="11" y1="14" x2="11" y2="16"></line>
+                        <line x1="6" y1="11" x2="8" y2="11"></line>
+                        <line x1="14" y1="11" x2="16" y2="11"></line>
+                    </svg>
+                </div>
+                <div class="brand-meta">
+                    <div class="brand-title">DermAI Clinical Workstation</div>
+                    <div class="brand-subtitle">Dermatological Computer-Aided Diagnosis (CADx) &amp; Explainable AI (Grad-CAM)</div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="system-status-indicator">
+                    <span class="status-pulse"></span>
+                    <span class="status-label">Diagnostic Engine Online &bull; ISIC-7 Pathology Standard</span>
+                </div>
+                <button type="button" class="header-btn" id="open-spec-btn" title="View Diagnostic Specifications &amp; Clinical Scope">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <span>Clinical Scope</span>
+                </button>
+                <button type="button" class="header-btn" id="theme-toggle-btn" title="Toggle Theme (Clinical Light / Radiology Dark)">
+                    <span id="theme-icon">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                    <span id="theme-label">Radiology Dark</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <div class="workspace-wrapper">
+        <main class="main-content">
+
+            <!-- Workflow Progress Indicator -->
+            <nav class="workflow-stepper" aria-label="Diagnostic Workflow">
+                <div class="stepper-step active" id="stepper-step-1">
+                    <span class="stepper-num">1</span>
+                    <span class="stepper-title">Specimen Intake</span>
+                </div>
+                <div class="stepper-divider"></div>
+                <div class="stepper-step" id="stepper-step-2">
+                    <span class="stepper-num">2</span>
+                    <span class="stepper-title">ROI Demarcation</span>
+                </div>
+                <div class="stepper-divider"></div>
+                <div class="stepper-step" id="stepper-step-3">
+                    <span class="stepper-num">3</span>
+                    <span class="stepper-title">Differential &amp; XAI</span>
+                </div>
+            </nav>
+
+            <!-- 1. Specimen Intake / Upload Section -->
+            <section class="intake-panel" id="drop-area">
+                <input type="file" id="fileElem" accept="image/*" class="visually-hidden">
+                <label class="intake-dropzone" for="fileElem">
+                    <div class="dropzone-icon-box">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <div class="dropzone-text">
+                        <h2 class="dropzone-title">Upload Dermoscopic or Clinical Photograph</h2>
+                        <p class="dropzone-desc">Drag and drop lesion image here, or click to browse local files (JPG, PNG)</p>
+                    </div>
+                    <div class="dropzone-btn-row">
+                        <span class="btn primary-btn btn-sm">Select Image File</span>
+                    </div>
+                </label>
+
+                <!-- Clinical Benchmark Case Studies (Quick Diagnostic Demo) -->
+                <div class="benchmark-section" id="benchmark-section">
+                    <div class="benchmark-header">
+                        <div class="benchmark-titles">
+                            <span class="benchmark-badge">Evaluator &amp; Clinical Demo</span>
+                            <h3 class="benchmark-title">Clinical Benchmark Case Studies</h3>
+                            <p class="benchmark-subtitle">Click any verified dermoscopic specimen to instantly load and test the diagnostic pipeline:</p>
+                        </div>
+                    </div>
+                    <div class="benchmark-grid" id="benchmark-grid">
+                        <!-- Populated dynamically by script.js -->
+                    </div>
+                </div>
+
+                <!-- Clinical Capability & Scope Note -->
+                <div class="clinical-scope-notice" id="scope-card">
+                    <div class="scope-header">
+                        <span class="scope-pill">Target Pathology Scope</span>
+                        <span class="scope-note-text">Calibrated for focal cutaneous lesions: Melanoma, Basal Cell Carcinoma, Actinic Keratoses, Melanocytic Nevi, Benign Keratoses, Dermatofibroma, Vascular Lesions.</span>
+                    </div>
+                    <p class="scope-caution">
+                        <strong>Clinical Practice Rule:</strong> Focus tightly around an isolated focal lesion or mole. Diffuse inflammatory eruptions (eczema, urticaria) or healthy unbroken skin require in-person clinical examination.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 2. Interactive ROI Cropper & Framing Section -->
+            <section class="framing-panel hidden" id="preview-section">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Region of Interest (ROI) Demarcation</h2>
+                        <p class="panel-subtitle">Crop the active lesion boundaries to eliminate surrounding healthy skin and maximize diagnostic precision.</p>
+                    </div>
+                    <div class="specimen-meta-bar">
+                        <div class="meta-item">
+                            <span class="meta-label">Resolution:</span>
+                            <span class="meta-val" id="specimen-res-val">-</span>
+                        </div>
+                        <div class="meta-sep">&bull;</div>
+                        <div class="meta-item">
+                            <span class="meta-label">Standard:</span>
+                            <span class="meta-val">1:1 Square ISIC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cropper-stage" id="cropper-container">
+                    <img id="image-to-crop" alt="Dermoscopic specimen preview">
+                </div>
+
+                <div class="cropper-action-toolbar">
+                    <div class="tool-group">
+                        <button type="button" class="btn tool-btn" id="zoom-in-btn" title="Magnify View">Zoom In</button>
+                        <button type="button" class="btn tool-btn" id="zoom-out-btn" title="Reduce View">Zoom Out</button>
+                        <button type="button" class="btn tool-btn" id="rotate-btn" title="Rotate 90 Degrees">Rotate</button>
+                        <button type="button" class="btn tool-btn" id="reset-crop-btn" title="Reset Crop Frame">Reset Frame</button>
+                    </div>
+
+                    <div class="main-group">
+                        <button type="button" class="btn outline-btn" id="reset-btn">Choose Different File</button>
+                        <button type="button" class="btn primary-btn" id="analyze-crop-btn">Execute Diagnostic Analysis</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Clinical Inference Progress Section -->
+            <section class="loading-panel hidden" id="loading-section">
+                <div class="loading-card">
+                    <!-- Left: Clinical Specimen Scanner Stage -->
+                    <div class="scanner-stage-wrap">
+                        <div class="loading-specimen-view">
+                            <img id="scanner-preview-img" src="" alt="Specimen undergoing evaluation">
+                            <div class="scanner-sweep-line"></div>
+                            <div class="scanner-crosshair-center"></div>
+                            <div class="scanner-reticle-corner reticle-tl"></div>
+                            <div class="scanner-reticle-corner reticle-tr"></div>
+                            <div class="scanner-reticle-corner reticle-bl"></div>
+                            <div class="scanner-reticle-corner reticle-br"></div>
+                            <div class="scanner-status-chip">
+                                <span class="scanner-status-pulse"></span>
+                                <span>OPTICAL CADx SCANNER ACTIVE</span>
+                            </div>
+                        </div>
+                        <div class="scanner-telemetry-hud">
+                            <div class="telemetry-row">
+                                <span class="telemetry-lbl">Specimen ROI:</span>
+                                <span class="telemetry-val">Demarcated Cutaneous Lesion</span>
+                            </div>
+                            <div class="telemetry-row">
+                                <span class="telemetry-lbl">Pathology Core:</span>
+                                <span class="telemetry-val">ISIC-7 Multi-Class Standard</span>
+                            </div>
+                            <div class="telemetry-row">
+                                <span class="telemetry-lbl">Spectral Stream:</span>
+                                <span class="telemetry-val">Dual Normalization + CLAHE</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Neural Execution & Pipeline Stages -->
+                    <div class="pipeline-stage-wrap">
+                        <div class="loading-metrics">
+                            <div class="metrics-header">
+                                <div class="metrics-title-group">
+                                    <span class="metrics-badge-chip">Convolutional Neural Inference</span>
+                                    <h3 class="metrics-title">Diagnostic Neural Analysis in Progress</h3>
+                                </div>
+                                <span class="metrics-percentage" id="pipeline-percentage">15%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" id="pipeline-fill" style="width: 15%"></div>
+                            </div>
+                            <p class="metrics-subtext">Executing multi-stream dermoscopic normalization, EfficientNet-B0 inference, and Grad-CAM spatial backpropagation.</p>
+                        </div>
+
+                        <div class="diagnostic-steps-list" id="pipeline-steps">
+                            <div class="pipeline-step-item active" id="step-1">
+                                <span class="step-num-badge">1</span>
+                                <div class="step-details">
+                                    <span class="step-label">Tissue Region Verification</span>
+                                    <span class="step-sub">Analyzing cutaneous pigment and tissue metrics</span>
+                                </div>
+                                <span class="step-status-tag" id="status-1">Processing</span>
+                            </div>
+                            <div class="pipeline-step-item" id="step-2">
+                                <span class="step-num-badge">2</span>
+                                <div class="step-details">
+                                    <span class="step-label">Dermoscopic Illumination Calibration</span>
+                                    <span class="step-sub">Standardizing illumination and micro-contrast variations</span>
+                                </div>
+                                <span class="step-status-tag" id="status-2">Pending</span>
+                            </div>
+                            <div class="pipeline-step-item" id="step-3">
+                                <span class="step-num-badge">3</span>
+                                <div class="step-details">
+                                    <span class="step-label">Morphological Contrast Equalization</span>
+                                    <span class="step-sub">Highlighting pigment networks and vascular structures</span>
+                                </div>
+                                <span class="step-status-tag" id="status-3">Pending</span>
+                            </div>
+                            <div class="pipeline-step-item" id="step-4">
+                                <span class="step-num-badge">4</span>
+                                <div class="step-details">
+                                    <span class="step-label">Deep Neural Classification</span>
+                                    <span class="step-sub">Evaluating features across 7 ISIC disease categories</span>
+                                </div>
+                                <span class="step-status-tag" id="status-4">Pending</span>
+                            </div>
+                            <div class="pipeline-step-item" id="step-5">
+                                <span class="step-num-badge">5</span>
+                                <div class="step-details">
+                                    <span class="step-label">Explainable AI (Grad-CAM) Synthesis</span>
+                                    <span class="step-sub">Generating spatial gradient attention heatmap</span>
+                                </div>
+                                <span class="step-status-tag" id="status-5">Pending</span>
+                            </div>
+                        </div>
+
+                        <div class="pipeline-footer-chips">
+                            <div class="footer-chip"><span class="chip-dot"></span> Weights: ISIC-7 Pretrained</div>
+                            <div class="footer-chip"><span class="chip-dot"></span> Feature Map: Grad-CAM V2</div>
+                            <div class="footer-chip"><span class="chip-dot"></span> Calibration: Temp-Scaled</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Diagnostic Results & Differential Section -->
+            <section class="results-panel hidden" id="results-section">
+                <div class="results-header-bar">
+                    <div class="results-header-info">
+                        <div class="results-badge-row">
+                            <span class="results-status-badge"><span class="status-pulse"></span> Diagnostic Evaluation Complete</span>
+                            <span class="results-meta-pill">ISIC-7 Pathology Standard</span>
+                            <span class="results-meta-pill">EfficientNet-B0 + Grad-CAM</span>
+                        </div>
+                        <h2 class="results-main-title">Diagnostic Evaluation &amp; Differential Analysis</h2>
+                        <p class="results-meta-subtitle">Computer-aided decision support based on ISIC-calibrated deep neural inference</p>
+                    </div>
+                    <div class="results-header-actions">
+                        <button type="button" class="btn outline-btn btn-sm" id="new-analysis-btn">
+                            &larr; Analyze Another Specimen
+                        </button>
+                    </div>
+                </div>
+
+                <div id="dynamic-results-container">
+                    <!-- Dynamic clinical results injected by script.js -->
+                </div>
+
+                <div class="results-export-row">
+                    <button type="button" class="btn primary-btn btn-lg" id="download-report-btn">
+                        Export Official Clinical Diagnostic Report (PDF)
+                    </button>
+                </div>
+            </section>
+
+            <!-- Error Toast -->
+            <div class="clinical-toast hidden" id="error-toast" role="alert">
+                <div class="toast-indicator">!</div>
+                <div class="toast-text" id="error-message-text"></div>
+                <button type="button" class="toast-dismiss" id="error-close-btn" aria-label="Close notification">&times;</button>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Patient Details Modal for PDF Generation -->
+    <div class="modal-layer hidden" id="patient-modal" role="dialog" aria-modal="true">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <h3 class="modal-title">Patient Identification &amp; Case Record</h3>
+                <button type="button" class="modal-x" id="modal-close-btn" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-content">
+                <p class="modal-intro">Enter patient records to generate the certified clinical consultation PDF document.</p>
+
+                <div class="form-row">
+                    <label for="patient-name-input" class="form-label">Patient Full Name <span class="req">*</span></label>
+                    <input type="text" id="patient-name-input" placeholder="Enter patient full name" class="form-control" autocomplete="name" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="evaluator-name-input" class="form-label">Attending Clinician / Evaluator (Optional)</label>
+                    <input type="text" id="evaluator-name-input" placeholder="Enter attending clinician name (optional)" class="form-control">
+                </div>
+
+                <div class="modal-case-summary">
+                    <div class="summary-line">
+                        <span class="summary-label">Primary Finding:</span>
+                        <strong class="summary-val" id="modal-disease-preview">-</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span class="summary-label">Algorithmic Confidence:</span>
+                        <strong class="summary-val" id="modal-conf-preview">-</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn outline-btn" id="cancel-modal-btn">Cancel</button>
+                <button type="button" class="btn primary-btn" id="confirm-download-btn">Generate &amp; Download Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clinical Specifications & Scope Modal -->
+    <div class="modal-layer hidden" id="spec-modal" role="dialog" aria-modal="true">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <h3 class="modal-title">Clinical Diagnostic Specifications &amp; Pathology Scope</h3>
+                <button type="button" class="modal-x" id="spec-modal-close-btn" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-content">
+                <p class="modal-intro">DermAI is calibrated for deep morphological evaluation of focal cutaneous lesions across three primary pathological categories:</p>
+
+                <div class="spec-category">
+                    <div class="spec-cat-title">1. Melanocytic Proliferations</div>
+                    <p class="spec-cat-desc">Common Moles (Melanocytic Nevi) and Cutaneous Melanoma (Malignant Neoplasm).</p>
+                </div>
+
+                <div class="spec-category">
+                    <div class="spec-cat-title">2. Keratinocytic &amp; Epidermal Neoplasms</div>
+                    <p class="spec-cat-desc">Basal Cell Carcinoma (BCC) and Actinic Keratoses (Solar Keratosis / Pre-Malignant).</p>
+                </div>
+
+                <div class="spec-category">
+                    <div class="spec-cat-title">3. Benign Cutaneous Lesions</div>
+                    <p class="spec-cat-desc">Benign Keratoses (Seborrheic Keratoses, Solar Lentigines), Dermatofibromas, and Vascular Lesions.</p>
+                </div>
+
+                <div class="spec-alert">
+                    <strong>Exclusion Criteria:</strong> Widespread diffuse rashes (e.g. eczema, allergic dermatitis, hives, psoriasis, acne) and uniform healthy skin fall outside focal lesion triage and require in-person clinical consultation.
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn primary-btn" id="close-spec-modal-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CropperJS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+    <script src="script.js?v=5.0"></script>
+</body>
+
+</html>

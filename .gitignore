@@ -1,0 +1,92 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+venv/
+venv2/
+env/
+ENV/
+.env
+.venv
+
+# Temporary backend files
+backend/temp/*
+!backend/temp/.gitkeep
+temp/
+
+# Large Model weights & Datasets (Optional to track via LFS/external)
+dataset/
+.keras/
+.ipynb_checkpoints/
+# models/*.keras
+# models/*.h5
+
+# Environment variables & Secrets
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets.*
+credentials.json
+serviceAccount*.json
+*api_key*
+
+# Generated PDF reports & Logs
+*.pdf
+*.log
+logs/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment variables & Secrets
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets.*
+credentials.json
+serviceAccount*.json
+*api_key*
+
+# Generated PDF reports & logs
+*.pdf
+*.log
+logs/
+
+# Datasets & local training artifacts
+dataset/
+.keras/
+.ipynb_checkpoints/

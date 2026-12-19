@@ -1,0 +1,13 @@
+tensorflow
+keras
+numpy
+opencv-python
+fastapi
+uvicorn
+python-multipart
+reportlab
+Pillow
+pandas
+scikit-learn
+matplotlib
+shap
