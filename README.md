@@ -1,8 +1,30 @@
 # DermAI — Clinical Dermatology Decision Support & Explainable AI
 
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-EfficientNet--B0-FF6F00?logo=tensorflow&logoColor=white)
+![Explainable AI](https://img.shields.io/badge/XAI-Grad--CAM-6A1B9A)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
 An AI-powered skin lesion classification and clinical decision support workstation built with **EfficientNet-B0**, **FastAPI**, **Grad-CAM Explainable AI (XAI)**, and automated **PDF clinical reporting**.
 
 > **Medical Disclaimer:** This system is a computer-aided decision support (CADx) tool built for research and educational purposes. It is **not** a medical device and does **not** replace a qualified dermatologist or histopathological biopsy.
+
+---
+
+## System Workflow
+
+```mermaid
+flowchart LR
+    A["Image Upload<br/>(JPEG / PNG)"] --> B["ROI Cropping &<br/>Skin Validation"]
+    B --> C["4-Stream Ensemble<br/>(EfficientNet-B0)"]
+    C --> D["Top-3 Differential<br/>Diagnosis"]
+    C --> E["Grad-CAM Heatmap<br/>(Explainable AI)"]
+    D --> F["ABCDE Criteria &<br/>Triage Guidance"]
+    D --> G["Automated PDF<br/>Clinical Report"]
+    E --> G
+    F --> G
+```
 
 ---
 
@@ -154,6 +176,44 @@ With the dataset placed in `dataset/` as shown above:
 python models/train_efficientnet.py
 ```
 The best checkpoint is saved to `models/skin_disease_model.keras`.
+
+---
+
+## Screenshots
+
+You can add UI screenshots in a `docs/screenshots/` folder and embed them here:
+- **Upload & ROI Demarcation View**
+- **Results Dashboard (Top-3 Diagnosis & ABCDE Criteria)**
+- **Grad-CAM Explainability Split Comparison**
+- **Generated Clinical PDF Report**
+
+---
+
+## Quick Testing with Built-in Samples
+
+After starting the server, open **http://127.0.0.1:8000** and upload any of the 7 sample images located in `frontend/demo_samples/` (one sample for each ISIC/HAM10000 class) to test classification, Grad-CAM visualization, and PDF report export immediately.
+
+---
+
+## Citation / Dataset Attribution
+
+If you use the HAM10000 dataset referenced by this project, please cite:
+- Tschandl, P., Rosendahl, C., & Kittler, H. (2018). *The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions.* Scientific Data, 5, 180161.
+
+---
+
+## Future Improvements
+
+- Add evaluation metrics report (confusion matrix, precision/recall, ROC-AUC curves)
+- Add automated unit/API tests (`pytest`)
+- Add Dockerfile & cloud deployment config (e.g., Hugging Face Spaces / Render)
+- Support automated lesion segmentation (U-Net) alongside manual ROI cropping
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
 ---
 
