@@ -182,18 +182,23 @@ The best checkpoint is saved to `models/skin_disease_model.keras`.
 ## Screenshots
 
 ### 1. Specimen Intake & Benchmark Case Studies
+<img width="601" height="342" alt="image" src="https://github.com/user-attachments/assets/b7a20df8-2eb8-450b-9305-42faca9336b4" />
 <!-- Paste/drag screenshot 1 here in GitHub's README editor -->
 
 ### 2. Region of Interest (ROI) Demarcation
+<img width="602" height="342" alt="image" src="https://github.com/user-attachments/assets/ffd0adf5-1d8d-42dd-b3d0-a5870708226a" />
 <!-- Paste/drag screenshot 2 here in GitHub's README editor -->
 
 ### 3. Multi-Stream Neural Inference Pipeline
+<img width="602" height="339" alt="image" src="https://github.com/user-attachments/assets/1d1a68b7-5a9f-4514-81a9-f82c40726a5f" />
 <!-- Paste/drag screenshot 3 here in GitHub's README editor -->
 
 ### 4. Differential Diagnosis, Grad-CAM XAI Split View & ABCDE Criteria
+<img width="602" height="503" alt="image" src="https://github.com/user-attachments/assets/84ef9325-0778-4680-af48-ba916adb3f67" />
 <!-- Paste/drag screenshot 4 here in GitHub's README editor -->
 
 ### 5. Automated Clinical PDF Report
+<img width="542" height="706" alt="image" src="https://github.com/user-attachments/assets/c1b01ed3-ab2d-421e-b98b-3faef8b44c98" />
 <!-- Paste/drag screenshot 5 here in GitHub's README editor -->
 
 ---
