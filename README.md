@@ -181,11 +181,22 @@ The best checkpoint is saved to `models/skin_disease_model.keras`.
 
 ## Screenshots
 
-You can add UI screenshots in a `docs/screenshots/` folder and embed them here:
-- **Upload & ROI Demarcation View**
-- **Results Dashboard (Top-3 Diagnosis & ABCDE Criteria)**
-- **Grad-CAM Explainability Split Comparison**
-- **Generated Clinical PDF Report**
+### 1. Specimen Intake & Benchmark Case Studies
+![Upload and Benchmark Case Studies](docs/screenshots/01-upload-and-benchmarks.jpg)
+
+### 2. Region of Interest (ROI) Demarcation
+![ROI Demarcation Cropper](docs/screenshots/02-roi-demarcation.jpg)
+
+### 3. Multi-Stream Neural Inference Pipeline
+![Diagnostic Neural Analysis Progress](docs/screenshots/03-analysis-pipeline.jpg)
+
+### 4. Differential Diagnosis, Grad-CAM XAI Split View & ABCDE Criteria
+![Results Dashboard with Grad-CAM and ABCDE Criteria](docs/screenshots/04-results-gradcam-abcde.png)
+
+### 5. Automated Clinical PDF Report
+<p align="center">
+  <img src="docs/screenshots/05-clinical-pdf-report.jpg" alt="Automated Clinical Dermatopathology PDF Report" width="600" />
+</p>
 
 ---
 
